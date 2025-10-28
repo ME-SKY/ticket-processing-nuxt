@@ -1,12 +1,13 @@
 declare global {
   type ISODateString = string
-  type TicketStatus = 'draft' | 'sent' | 'error' | string
-  type ColorOption = 'red' | 'green' | 'blue' | 'black' | 'white'
+  type TicketStatus = 'Активна' | 'Отменена' | 'Выполнена'
+  type TicketProcessingStatus = 'В обработке' | 'Доставлено' | 'Неполадки'
+  type ColorOption = 'Красный' | 'Зеленый' | 'Синий' | 'Черный' | 'Белый' | 'Серебристый'
 
   interface Ticket {
     id: number
     status: TicketStatus
-    result: string
+    result: TicketProcessingStatus
     date: ISODateString
   }
 

@@ -1,0 +1,86 @@
+export const products: Product[] = [
+  {
+    id: 1,
+    name: 'iPhone 16 Pro Max 256',
+    quantity: 400,
+    price: 180.56,
+    color: 'Черный',
+  },
+  {
+    id: 2,
+    name: 'Sony WH-1000XM4',
+    quantity: 200,
+    price: 149.5,
+    color: 'Синий',
+  },
+  {
+    id: 3,
+    name: 'Apple MacBook Air 13',
+    quantity: 150,
+    price: 999.99,
+    color: 'Серебристый',
+  },
+  {
+    id: 4,
+    name: 'Samsung Galaxy S22 Ultra',
+    quantity: 250,
+    price: 799.99,
+    color: 'Белый',
+  },
+  {
+    id: 5,
+    name: 'Canon EOS 5D Mark IV',
+    quantity: 100,
+    price: 2499.99,
+    color: 'Черный',
+  },
+  {
+    id: 6,
+    name: 'Sony Alpha a7R IV',
+    quantity: 50,
+    price: 3499.99,
+    color: 'Черный',
+  },
+  {
+    id: 7,
+    name: 'Bose QuietComfort 35 II',
+    quantity: 300,
+    price: 299.99,
+    color: 'Синий',
+  },
+  {
+    id: 8,
+    name: 'Apple AirPods Pro',
+    quantity: 500,
+    price: 249.99,
+    color: 'Белый',
+  },
+  {
+    id: 9,
+    name: 'Logitech G Pro X',
+    quantity: 200,
+    price: 149.99,
+    color: 'Черный',
+  },
+  {
+    id: 10,
+    name: 'Razer Viper 8K',
+    quantity: 150,
+    price: 199.99,
+    color: 'Зеленый',
+  },
+  {
+    id: 11,
+    name: 'Microsoft Xbox Series X',
+    quantity: 100,
+    price: 499.99,
+    color: 'Черный',
+  },
+  {
+    id: 12,
+    name: 'PlayStation 5',
+    quantity: 200,
+    price: 399.99,
+    color: 'Белый'
+  }
+]

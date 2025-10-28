@@ -1,33 +1,117 @@
+<!-- components/Sidebar.vue -->
 <template>
-  <aside class="sidebar">
-    <button @click="toggle" class="toggle">{{ collapsed ? '>' : '<' }}</button>
-        <nav v-if="!collapsed">
-          <ul>
-            <li>
-              <NuxtLink to="/">Заявки</NuxtLink>
-            </li>
-          </ul>
-        </nav>
+  <aside :class="['sidebar', { open: isOpen }]">
+    <button
+      class="toggle"
+      @click="toggleMenu"
+      :aria-label="isOpen ? 'Закрыть меню' : 'Открыть меню'"
+    >
+      <IconsArrow v-if="isOpen" />
+      <IconsArrow v-else />
+    </button>
+
+    <nav class="menu">
+      <button class="item active">
+        <IconsTickets />
+        <span v-if="isOpen">Заявки</span>
+      </button>
+    </nav>
   </aside>
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
+// import IconTickets from '~/components/icons/Tickets.vue'
+// import IconArrowLeft from '~/components/icons/IconArrowLeft.vue'
+// import IconArrowRight from '~/components/icons/IconArrowRight.vue'
 
-function toggle() {
-  collapsed.value = !collapsed.value;
+const isOpen = ref(false)
+const toggleMenu = () => {
+  isOpen.value = !isOpen.value
 }
-
-const collapsed = ref(false);
 </script>
 
-<style module lang="scss">
+<style lang="scss">
 .sidebar {
-  width: 220px;
-  padding: 12px;
+  display: flex;
+  flex-direction: column;
   background: #f7f7f7;
-}
+  width: 70px;
+  transition: width 0.3s ease;
+  border-radius: 12px;
+  padding: 16px 8px;
+  position: relative;
+  overflow: hidden;
 
-.toggle {
-  margin-bottom: 8px
+  &.open {
+    width: 200px;
+  }
+
+  .toggle {
+    position: absolute;
+    top: 12px;
+    right: -12px;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: #f0f0f0;
+    }
+
+    svg {
+      width: 12px;
+      height: 12px;
+      color: #999;
+    }
+  }
+
+  .menu {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #888;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s;
+
+    svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: #f97316;
+    }
+
+    &:hover {
+      background: #fff;
+      color: #333;
+    }
+
+    &.active {
+      background: #fff7ed;
+      color: #f97316;
+      font-weight: 600;
+    }
+  }
 }
 </style>

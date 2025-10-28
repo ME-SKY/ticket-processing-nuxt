@@ -1,0 +1,48 @@
+import { ref } from 'vue'
+
+
+export function useApi() {
+  const loading = ref(false)
+  const error = ref<string | null>(null)
+
+  async function getTableData() {
+    loading.value = true
+    error.value = null
+    
+    try {
+      const data = await $fetch('/api/table-data')
+      return data as any[]
+    } catch (e: any) {
+      error.value = e?.message || 'Error'
+      return []
+    } finally { loading.value = false }
+  }
+
+  async function getProducts() {
+    loading.value = true
+    error.value = null
+    
+    try {
+      const data = await $fetch('/api/products')
+      return data as any[]
+    } catch (e: any) {
+      error.value = e?.message || 'Error'
+      return []
+    } finally { loading.value = false }
+  }
+
+  async function sendRequest(payload: any) {
+    loading.value = true
+    error.value = null
+    
+    try {
+      const resp = await $fetch('/api/send', { method: 'POST', body: payload })
+      return resp
+    } catch (e: any) {
+      error.value = e?.message || 'Error'
+      return { success: false }
+    } finally { loading.value = false }
+  }
+
+  return { loading, error, getTableData, getProducts, sendRequest }
+}

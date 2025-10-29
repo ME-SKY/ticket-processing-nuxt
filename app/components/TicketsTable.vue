@@ -1,6 +1,13 @@
 <template>
   <div class="tickets-table">
     <table>
+      <!-- <colgroup>
+        <col style="width: 20%;">
+        <col style="width: 20%;">
+        <col style="width: 20%;">
+        <col style="width: 20%;">
+        <col style="width: auto; white-space: nowrap;">
+      </colgroup> -->
       <thead>
         <tr>
           <th>Номер</th>
@@ -11,11 +18,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr
-          v-for="(ticket, index) in tickets"
-          :key="ticket.id"
-          :class="{ highlighted: index === tickets.length - 1 }"
-        >
+        <tr v-for="(ticket, index) in tickets" :key="ticket.id" :class="{ highlighted: index === tickets.length - 1 }">
           <td>{{ formatTicketNumber(ticket) }}</td>
           <td>
             <span class="status active">{{ ticket.status }}</span>
@@ -23,17 +26,8 @@
           <td>{{ ticket.result }}</td>
           <td>{{ formatDate(ticket.date) }}</td>
           <td>
-            <button
-              v-if="index !== tickets.length - 1"
-              class="edit-btn"
-            >
+            <button class="edit-btn">
               Редактировать
-            </button>
-            <button
-              v-else
-              class="send-btn"
-            >
-              Отправить
             </button>
           </td>
         </tr>
@@ -87,6 +81,7 @@ function formatDate(dateString: string): string {
 
   table {
     width: 100%;
+    table-layout: auto;
     border-collapse: collapse;
 
     thead {
@@ -105,15 +100,23 @@ function formatDate(dateString: string): string {
       tr {
         border-top: 1px solid #e5e7eb;
 
-        &.highlighted {
-          background: #fffbea;
-        }
+        // &.highlighted {
+        //   background: #fffbea;
+        // }
 
         td {
           padding: 14px 20px;
           font-size: 14px;
           color: #374151;
           vertical-align: middle;
+        }
+
+        td:not(:last-child) {
+          width: 25%;
+        }
+
+        td:last-child {
+          width: 1px;
         }
       }
     }

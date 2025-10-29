@@ -1,6 +1,6 @@
 <!-- components/Sidebar.vue -->
 <template>
-  <aside :class="['sidebar', { open: isOpen }]">
+  <div :class="['sidebar', { open: isOpen }]">
     <button
       class="toggle"
       @click="toggleMenu"
@@ -16,7 +16,7 @@
         <span v-if="isOpen">Заявки</span>
       </button>
     </nav>
-  </aside>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -35,10 +35,12 @@ const toggleMenu = () => {
 .sidebar {
   display: flex;
   flex-direction: column;
-  background: #f7f7f7;
+  background: #fff;
   width: 70px;
+  height: 100%;
   transition: width 0.3s ease;
-  border-radius: 12px;
+  box-shadow: 0px 1px 2px 0px rgb(1 1 1 / 22%);
+  border-radius: 16px;
   padding: 16px 8px;
   position: relative;
   overflow: hidden;

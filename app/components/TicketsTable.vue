@@ -1,3 +1,163 @@
 <template>
-  
+  <div class="tickets-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Номер</th>
+          <th>Статус</th>
+          <th>Результат</th>
+          <th>Дата</th>
+          <th>Действие</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          v-for="(ticket, index) in tickets"
+          :key="ticket.id"
+          :class="{ highlighted: index === tickets.length - 1 }"
+        >
+          <td>{{ formatTicketNumber(ticket) }}</td>
+          <td>
+            <span class="status active">{{ ticket.status }}</span>
+          </td>
+          <td>{{ ticket.result }}</td>
+          <td>{{ formatDate(ticket.date) }}</td>
+          <td>
+            <button
+              v-if="index !== tickets.length - 1"
+              class="edit-btn"
+            >
+              Редактировать
+            </button>
+            <button
+              v-else
+              class="send-btn"
+            >
+              Отправить
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </template>
+
+<script setup lang="ts">
+interface Ticket {
+  id: number
+  status: string
+  result: string
+  date: string
+}
+
+defineProps<{
+  tickets: Ticket[]
+}>()
+
+/**
+ * Формирует номер тикета: две последние цифры года + дефис + id
+ */
+function formatTicketNumber(ticket: Ticket): string {
+  const year = new Date(ticket.date).getFullYear().toString().slice(-2)
+  return `${year}-${ticket.id}`
+}
+
+/**
+ * Форматирует дату как "Aug 16, 2025"
+ */
+function formatDate(dateString: string): string {
+  const date = new Date(dateString)
+  return date.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric'
+  })
+}
+</script>
+
+<style scoped lang="scss">
+.tickets-table {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  width: 100%;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+
+    thead {
+      background: #f9fafb;
+
+      th {
+        text-align: left;
+        padding: 14px 20px;
+        font-weight: 600;
+        font-size: 14px;
+        color: #374151;
+      }
+    }
+
+    tbody {
+      tr {
+        border-top: 1px solid #e5e7eb;
+
+        &.highlighted {
+          background: #fffbea;
+        }
+
+        td {
+          padding: 14px 20px;
+          font-size: 14px;
+          color: #374151;
+          vertical-align: middle;
+        }
+      }
+    }
+  }
+
+  .status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+
+    &.active {
+      background: #d1fae5;
+      color: #059669;
+    }
+  }
+
+  .edit-btn,
+  .send-btn {
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .edit-btn {
+    background: #fff;
+    color: #374151;
+
+    &:hover {
+      background: #f3f4f6;
+    }
+  }
+
+  .send-btn {
+    background: #f97316;
+    color: #fff;
+    border: none;
+
+    &:hover {
+      background: #ea580c;
+    }
+  }
+}
+</style>

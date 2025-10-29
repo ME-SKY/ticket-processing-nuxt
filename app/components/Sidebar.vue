@@ -41,23 +41,33 @@ const toggleMenu = () => {
   transition: width 0.3s ease;
   box-shadow: 0px 1px 2px 0px rgb(1 1 1 / 22%);
   border-radius: 16px;
-  padding: 16px 8px;
+  // padding: 16px;
+  gap: 20px;
   position: relative;
   overflow: hidden;
 
   &.open {
     width: 200px;
+
+    .toggle {
+      margin: 16px 18px 16px auto;
+
+      svg {
+        transform: rotate(180deg);
+      }
+    }
   }
 
   .toggle {
-    position: absolute;
-    top: 12px;
-    right: -12px;
+    // position: absolute;
+    // top: 12px;
+    // right: -12px;
+    margin: 16px 17px 16px auto;
     background: #fff;
     border: 1px solid #e5e5e5;
-    border-radius: 50%;
-    width: 24px;
-    height: 24px;
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
     display: flex;
     align-items: center;
     justify-content: center;

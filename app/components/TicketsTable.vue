@@ -77,11 +77,13 @@ function formatDate(dateString: string): string {
 
 <style scoped lang="scss">
 .tickets-table {
+  margin-top: 24px;
   background: #fff;
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid #e5e7eb;
-  width: 100%;
+  width: calc(100% - 48px);
+  margin: 24px;
 
   table {
     width: 100%;

@@ -12,6 +12,9 @@ console.log('data', data);
 
 <style scoped lang="scss">
 .tickets {
-  
+  h3 {
+    padding: 18px 24px;
+    border-bottom: 1px solid #eee;
+  }
 }
 </style>

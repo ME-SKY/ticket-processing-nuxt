@@ -4,18 +4,27 @@ import { ref } from 'vue'
 export function useApi() {
   const loading = ref(false)
   const error = ref<string | null>(null)
+  const isServer = import.meta.server
 
   async function getTableData() {
     loading.value = true
     error.value = null
     
     try {
-      const data = await $fetch('/api/table-data')
-      return data as any[]
+      if (isServer) {
+        const { data, error: fetchError } = await useFetch('/api/table-data')
+        if (fetchError.value) throw fetchError.value
+        return data.value ?? []
+      } else {
+        const data = await $fetch('/api/table-data')
+        return data ?? []
+      }
     } catch (e: any) {
-      error.value = e?.message || 'Error'
+      error.value = e?.message || 'Ошибка загрузки заявок'
       return []
-    } finally { loading.value = false }
+    } finally {
+      loading.value = false
+    }
   }
 
   async function getProducts() {

@@ -24,7 +24,9 @@ defineProps<{
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 20px;
+  // min-height: 36px;
+  // min-width: 114px;
+  padding: 8px 12px;
   border-radius: 8px;
   font-size: 14px;
   font-weight: 500;
@@ -35,6 +37,7 @@ defineProps<{
   &--primary {
     background-color: #FF7D00; // оранжевый как в макете
     color: #fff;
+    font-weight: 600;
     border-color: transparent;
 
     &:hover {

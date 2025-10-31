@@ -13,7 +13,6 @@ export function useLocalTickets() {
 
   function save(id: number, products: any[]) {
     localStorage.setItem(keyFor(id), JSON.stringify(products));
-    registerChangedTicket(id);
   }
 
   function registerChangedTicket(id: number) {
@@ -55,5 +54,5 @@ export function useLocalTickets() {
     return changedTicketsJSON ? JSON.parse(changedTicketsJSON) : [];
   }
 
-  return { hasLocal, load, save, clear, clearAllMatchingPrefix, getChangedTicketIds }
+  return { hasLocal, load, save, clear, clearAllMatchingPrefix, getChangedTicketIds, registerChangedTicket }
 }

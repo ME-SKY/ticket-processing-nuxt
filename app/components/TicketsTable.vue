@@ -26,9 +26,9 @@
           <td>{{ ticket.result }}</td>
           <td>{{ formatDate(ticket.date) }}</td>
           <td>
-            <button class="edit-btn" @click="$emit('edit', ticket.id)">
-              Редактировать
-            </button>
+            <UiButton @click="$emit('edit', ticket.id)" :color="changedTickets.includes(ticket.id) ? 'primary' : 'secondary'">
+              {{ changedTickets.includes(ticket.id) ? 'Отправить' : 'Редактировать' }}
+            </UiButton>
           </td>
         </tr>
       </tbody>
@@ -103,9 +103,9 @@ function formatDate(dateString: string): string {
       tr {
         border-top: 1px solid #e5e7eb;
 
-        // &.highlighted {
-        //   background: #fffbea;
-        // }
+        &.highlighted {
+          background: #fffbea;
+        }
 
         td {
           padding: 14px 20px;
@@ -119,6 +119,7 @@ function formatDate(dateString: string): string {
         }
 
         td:last-child {
+          text-align: center;
           width: 1px;
         }
       }

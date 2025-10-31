@@ -18,7 +18,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr v-for="(ticket, index) in tickets" :key="ticket.id" :class="{ highlighted: index === tickets.length - 1 }">
+        <tr v-for="(ticket, index) in tickets" :key="ticket.id" :class="{ highlighted: changedTickets.includes(ticket.id)}">
           <td>{{ formatTicketNumber(ticket) }}</td>
           <td>
             <span class="status active">{{ ticket.status }}</span>
@@ -26,7 +26,7 @@
           <td>{{ ticket.result }}</td>
           <td>{{ formatDate(ticket.date) }}</td>
           <td>
-            <button class="edit-btn">
+            <button class="edit-btn" @click="$emit('edit', ticket.id)">
               Редактировать
             </button>
           </td>
@@ -45,8 +45,11 @@ interface Ticket {
 }
 
 defineProps<{
-  tickets: Ticket[]
+  tickets: Ticket[],
+  changedTickets: Number[]
 }>()
+
+defineEmits(['edit']);
 
 /**
  * Формирует номер тикета: две последние цифры года + дефис + id

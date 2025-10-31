@@ -27,12 +27,12 @@ export function useApi() {
     }
   }
 
-  async function getProducts() {
+  async function getProducts(id: number) {
     loading.value = true
     error.value = null
     
     try {
-      const data = await $fetch('/api/products')
+      const data = await $fetch(`/api/products?ticketId=${id}`)
       return data as any[]
     } catch (e: any) {
       error.value = e?.message || 'Error'

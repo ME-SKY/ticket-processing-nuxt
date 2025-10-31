@@ -1,12 +1,20 @@
 <template>
   <div class="tickets">
     <h3>Заявки</h3>
-    <TicketsTable :tickets="data" />
+    <TicketsTable :tickets="data" :changedTickets="changedTickets" @edit="onEdit" />
   </div>
 </template>
 
 <script setup lang="ts">
+const router = useRouter();
+
 const data = await useApi().getTableData();
+const changedTickets = useLocalTickets().getChangedTicketIds();
+
+function onEdit(id: number) {
+  router.push(`/edit/${id}`);
+}
+
 console.log('data', data);
 </script>
 

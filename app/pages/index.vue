@@ -8,8 +8,13 @@
 <script setup lang="ts">
 const router = useRouter();
 
+const changedTickets = ref<number[]>([]);
 const data = await useApi().getTableData();
-const changedTickets = useLocalTickets().getChangedTicketIds();
+
+onMounted(() => {
+  const { getChangedTicketIds } = useLocalTickets()
+  changedTickets.value = getChangedTicketIds()
+})
 
 function onEdit(id: number) {
   router.push(`/edit/${id}`);

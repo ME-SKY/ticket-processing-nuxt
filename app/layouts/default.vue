@@ -14,7 +14,7 @@
   display: flex;
   gap: 12px;
   padding: 24px 20px;
-  width: 100vw;
+  width: 100%;
   min-height: 100vh;
 }
 

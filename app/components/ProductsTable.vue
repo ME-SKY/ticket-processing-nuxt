@@ -13,10 +13,12 @@
       </div>
 
       <div v-for="(p, i) in productsData" :key="i" class="row">
-        <div>{{ p.name }}</div>
-        <UiInput v-model="p.quantity" type="quantity" :rule="val => Number.isInteger(Number(val))" />
-        <UiInput v-model="p.price" type="price" :rule="val => /^\d+(\.\d+)?$/.test(val) && Number(val) > 0" />
-        <UiSelect v-model="p.color" :options="colors" />
+        <div class="name">{{ p.name }}</div>
+        <UiInput v-model="p.quantity" type="quantity" :rule="val => Number.isInteger(Number(val))"
+          :defaultValue="props.products[i]?.quantity" />
+        <UiInput v-model="p.price" :defaultValue="props.products[i]?.price" type="price"
+          :rule="val => /^\d+(\.\d+)?$/.test(val) && Number(val) > 0" />
+        <UiSelect v-model="p.color" :options="colors" :changed="isChanged(i, 'color')" />
       </div>
     </div>
   </div>
@@ -36,7 +38,7 @@ watch(
   { immediate: true, deep: true }
 );
 
-const colors = ['Белый', 'Чёрный', 'Синий', 'Красный', 'Зелёный', 'Жёлтый'];
+const colors = ['Белый', 'Чёрный', 'Синий', 'Красный', 'Зелёный', 'Серебристый'];
 
 const isValid = computed(() =>
   productsData.value.every(
@@ -47,6 +49,12 @@ const isValid = computed(() =>
       p.color
   )
 );
+
+const isChanged = (index: number, field: keyof Product) => {
+  const original = props.products[index]?.[field]
+  const current = productsData.value[index]?.[field]
+  return original !== current
+}
 
 function saveChanges() {
   emit('save', productsData.value);
@@ -70,16 +78,22 @@ function saveChanges() {
   display: flex;
   flex-direction: column;
   border: 1px solid #eee;
-  border-radius: 6px;
+  border-radius: 16px;
   overflow: hidden;
 
   .row {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     align-items: center;
-    gap: 8px 12px;
-    padding: 10px 16px;
+    gap: 32px;
+    padding: 14px 16px;
     border-bottom: 1px solid #eee;
+    font-size: 14px;
+    line-height: 20px;
+
+    .name {
+      color: #4e4e4e;
+    }
 
     &:last-child {
       border-bottom: none;
@@ -87,10 +101,14 @@ function saveChanges() {
   }
 
   .header-row {
-    background: #fafafa;
+    background: #f7f7f7;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+    padding: 14px 16px;
     font-weight: 600;
-    color: #555;
-    border-bottom: 2px solid #ddd;
+    font-size: 14px;
+    line-height: 130%;
+    color: #8c8c8c;
   }
 }
 </style>

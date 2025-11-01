@@ -9,8 +9,8 @@
 <style scoped lang="scss">
 .products-layout {
   padding: 24px 20px;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  min-height: 100vh;
 }
 
 .content {

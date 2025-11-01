@@ -2,7 +2,7 @@ declare global {
   type ISODateString = string
   type TicketStatus = 'Активна' | 'Отменена' | 'Выполнена'
   type TicketProcessingStatus = 'В обработке' | 'Доставлено' | 'Неполадки'
-  type ColorOption = 'Красный' | 'Зеленый' | 'Синий' | 'Черный' | 'Белый' | 'Серебристый'
+  type ColorOption = 'Красный' | 'Зелёный' | 'Синий' | 'Чёрный' | 'Белый' | 'Серебристый'
 
   interface Ticket {
     id: number

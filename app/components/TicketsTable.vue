@@ -18,7 +18,8 @@
         </tr>
       </thead>
       <tbody>
-        <tr v-for="(ticket, index) in tickets" :key="ticket.id" :class="{ highlighted: changedTickets.includes(ticket.id)}">
+        <tr v-for="(ticket, index) in tickets" :key="ticket.id"
+          :class="{ highlighted: changedTickets.includes(ticket.id) }">
           <td>{{ formatTicketNumber(ticket) }}</td>
           <td>
             <span class="status active">{{ ticket.status }}</span>
@@ -26,7 +27,8 @@
           <td>{{ ticket.result }}</td>
           <td>{{ formatDate(ticket.date) }}</td>
           <td>
-            <UiButton @click="$emit('edit', ticket.id)" :color="changedTickets.includes(ticket.id) ? 'primary' : 'secondary'">
+            <UiButton @click="$emit('edit', ticket.id)"
+              :color="changedTickets.includes(ticket.id) ? 'primary' : 'secondary'">
               {{ changedTickets.includes(ticket.id) ? 'Отправить' : 'Редактировать' }}
             </UiButton>
           </td>
@@ -90,12 +92,17 @@ function formatDate(dateString: string): string {
     thead {
       background: #f9fafb;
 
+      tr {
+        background: #f7f7f7;
+      }
+
       th {
         text-align: left;
-        padding: 14px 20px;
+        padding: 15px 20px;
         font-weight: 600;
         font-size: 14px;
-        color: #374151;
+        line-height: 130%;
+        color: #8c8c8c;
       }
     }
 
@@ -109,7 +116,7 @@ function formatDate(dateString: string): string {
 
         td {
           padding: 14px 20px;
-          font-size: 14px;
+          font-size: 16px;
           color: #374151;
           vertical-align: middle;
         }
@@ -122,6 +129,15 @@ function formatDate(dateString: string): string {
           text-align: center;
           width: 1px;
         }
+
+        td:nth-child(1),
+        td:nth-child(4) {
+          color: #4e4e4e;
+        }
+
+        td:nth-child(3) {
+          color: #8c8c8c;
+        }
       }
     }
   }
@@ -130,8 +146,8 @@ function formatDate(dateString: string): string {
     display: inline-block;
     padding: 4px 10px;
     border-radius: 6px;
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 14px;
+    font-weight: 600;
 
     &.active {
       background: #d1fae5;

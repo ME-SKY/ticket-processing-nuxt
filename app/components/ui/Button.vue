@@ -2,8 +2,9 @@
   <button
     class="ui-button"
     :class="[
-      `ui-button--${color}`,
-      { 'ui-button--disabled': disabled }
+      `ui-button--${color || 'primary'}`,
+      { 'ui-button--disabled': disabled },
+      className
     ]"
     :disabled="disabled"
     @click="$emit('click')"
@@ -16,10 +17,11 @@
 defineProps<{
   color?: 'primary' | 'secondary'
   disabled?: boolean
+  className?: string
 }>()
 </script>
 
-<style scoped lang="scss">
+<style lang="scss">
 .ui-button {
   display: inline-flex;
   align-items: center;
@@ -30,6 +32,7 @@ defineProps<{
   border-radius: 8px;
   font-size: 14px;
   font-weight: 500;
+  line-height: 130%;
   cursor: pointer;
   transition: all 0.2s ease;
   border: 1px solid transparent;

@@ -2,7 +2,7 @@
   <div class="products">
     <div class="header">
       <button @click="$router.back()" class="back">
-        IconsBack
+        <IconsArrowBack />
       </button>
       <h2>Товары</h2>
     </div>
@@ -47,7 +47,8 @@ function handleSave(updated: Product[]) {
 
 <style scoped land="scss">
 .products {
-  padding: 0 24px 24px 24px;
+  position: relative;
+  padding: 0 0 24px;
 }
 .loading {
   text-align: center;
@@ -58,7 +59,33 @@ function handleSave(updated: Product[]) {
 .header {
   display: flex;
   flex-flow: row nowrap;
-  gap: 12px;
-  margin-bottom: 12px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding: 18px 24px;
+  border-bottom: 1px solid #eee;
+
+  h2 {
+    font-size: 24px;
+    line-height: 130%;
+  }
+
+  /* ::after {
+    content: '';
+    width: 100%;
+    height: 1px;
+    background: #5a6374;
+  } */
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 </style>

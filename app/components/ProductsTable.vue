@@ -1,8 +1,8 @@
 <template>
   <div class="products-table">
-    <button :disabled="!isValid" class="save" @click="saveChanges">
+    <UiButton :disabled="!isValid" className="save" @click="saveChanges">
       Сохранить
-    </button>
+    </UiButton>
 
     <div class="table">
       <div class="row header-row">
@@ -14,16 +14,8 @@
 
       <div v-for="(p, i) in productsData" :key="i" class="row">
         <div>{{ p.name }}</div>
-        <UiInput
-          v-model="p.quantity"
-          type="quantity"
-          :rule="val => Number.isInteger(Number(val))"
-        />
-        <UiInput
-          v-model="p.price"
-          type="price"
-          :rule="val => /^\d+(\.\d+)?$/.test(val) && Number(val) > 0"
-        />
+        <UiInput v-model="p.quantity" type="quantity" :rule="val => Number.isInteger(Number(val))" />
+        <UiInput v-model="p.price" type="price" :rule="val => /^\d+(\.\d+)?$/.test(val) && Number(val) > 0" />
         <UiSelect v-model="p.color" :options="colors" />
       </div>
     </div>
@@ -62,58 +54,43 @@ function saveChanges() {
 </script>
 
 <style scoped lang="scss">
-.products {
+.products-table {
+  margin: 0 24px;
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 20px;
+}
+
+.save {
+  align-self: flex-end;
+  width: 140px;
+}
+
+.table {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  overflow: hidden;
 
-  .save {
-    align-self: flex-start;
-    background: #ff7d00;
-    border: none;
-    color: white;
-    font-weight: 600;
-    border-radius: 6px;
-    padding: 10px 20px;
-    cursor: pointer;
-    transition: background 0.2s ease;
+  .row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+    gap: 8px 12px;
+    padding: 10px 16px;
+    border-bottom: 1px solid #eee;
 
-    &:hover:not(:disabled) {
-      background: #ff8c1a;
-    }
-
-    &:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
+    &:last-child {
+      border-bottom: none;
     }
   }
 
-  .table {
-    display: flex;
-    flex-direction: column;
-    border: 1px solid #eee;
-    border-radius: 6px;
-    overflow: hidden;
-
-    .row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      align-items: center;
-      gap: 8px 12px;
-      padding: 10px 16px;
-      border-bottom: 1px solid #eee;
-
-      &:last-child {
-        border-bottom: none;
-      }
-    }
-
-    .header-row {
-      background: #fafafa;
-      font-weight: 600;
-      color: #555;
-      border-bottom: 2px solid #ddd;
-    }
+  .header-row {
+    background: #fafafa;
+    font-weight: 600;
+    color: #555;
+    border-bottom: 2px solid #ddd;
   }
 }
 </style>

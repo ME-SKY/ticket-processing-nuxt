@@ -1,8 +1,7 @@
 <template>
   <div :class="['sidebar', { open: isOpen }]">
     <button class="toggle" @click="toggleMenu" :aria-label="isOpen ? 'Закрыть меню' : 'Открыть меню'">
-      <IconsArrow v-if="isOpen" />
-      <IconsArrow v-else />
+      <IconsChevron />
     </button>
 
     <nav class="menu">

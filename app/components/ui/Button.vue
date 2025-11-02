@@ -64,8 +64,14 @@ defineProps<{
   }
 
   &--disabled {
-    opacity: 0.5;
+    background: #f2f2f2;
+    color: #afafaf;
     cursor: not-allowed;
+
+    &:hover {
+      background: #f2f2f2;
+      color: #afafaf;
+    }
   }
 }
 </style>

@@ -55,7 +55,7 @@ const toggleMenu = () => {
       border-radius: 0;
 
       &:hover {
-        background: #f0f0f0;
+        background: #f8f8f8;
         border: none;
         border-radius: 0;
       }
@@ -70,7 +70,7 @@ const toggleMenu = () => {
         border-radius: 0;
 
         &:hover {
-          background: #f0f0f0;
+          background: #f8f8f8;
           border: none;
           border-radius: 0;
         }
@@ -141,7 +141,7 @@ const toggleMenu = () => {
     }
 
     &:hover {
-      border: 1px solid #dddddd;
+      border: 1px solid #fc8507;
       background: #fcf9d7;
       color: #333;
     }

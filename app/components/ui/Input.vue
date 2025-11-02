@@ -1,6 +1,11 @@
 <template>
   <div class="input-wrapper">
-    <input v-model="localValue" :class="[{ invalid: !isValid, changed: isChanged }, 'input']" type="text" />
+    <input 
+      v-model="localValue" 
+      @blur="handleBlur"
+      :class="[{ invalid: error, changed: isChanged }, 'input']" 
+      :type="inputType" 
+    />
     <button v-if="isChanged" class="reset-btn" @click="resetToDefault" aria-label="Сбросить значение">
       <svg width="10" height="10" viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg">
         <path fill-rule="evenodd" clip-rule="evenodd"
@@ -13,33 +18,50 @@
 
 <script setup lang="ts">
 const props = defineProps<{
-  modelValue: string | number
-  defaultValue: string | number | undefined
-  rule?: (val: string) => boolean
+  modelValue: string | number | null
+  defaultValue: string | number | null | undefined
+  type?: 'text' | 'number'
+  error?: boolean
 }>()
 
-const emit = defineEmits(['update:modelValue'])
+const emit = defineEmits(['update:modelValue', 'blur'])
 
-const localValue = ref(String(props.modelValue))
-const isValid = ref(true)
-const isChanged = computed(() => localValue.value !== String(props.defaultValue))
+const inputType = computed(() => props.type || 'text')
 
-watch(localValue, (v) => {
-  if (props.rule) {
-    isValid.value = props.rule(v)
+const localValue = computed({
+  get: () => {
+    if (props.modelValue === null) return ''
+    return String(props.modelValue)
+  },
+  set: (value) => {
+    if (value === '') {
+      emit('update:modelValue', null)
+    } else if (props.type === 'number') {
+      const num = Number(value)
+      if (!isNaN(num) && isFinite(num)) {
+        emit('update:modelValue', num)
+      } else {
+        emit('update:modelValue', value)
+      }
+    } else {
+      emit('update:modelValue', value)
+    }
   }
-  emit('update:modelValue', v)
 })
 
-watch(
-  () => props.modelValue,
-  (newVal) => {
-    localValue.value = String(newVal)
-  }
-)
+const isChanged = computed(() => {
+  const currentValue = props.modelValue === null ? '' : String(props.modelValue)
+  const defaultValue = props.defaultValue === null ? '' : String(props.defaultValue)
+  return currentValue !== defaultValue
+})
+
+function handleBlur() {
+  emit('blur')
+}
 
 function resetToDefault() {
   emit('update:modelValue', props.defaultValue)
+  emit('blur')
 }
 </script>
 
@@ -50,6 +72,7 @@ function resetToDefault() {
 }
 
 .input {
+  appearance: none;
   border: 1px solid #ddd;
   border-radius: 8px;
   padding: 0 30px 0 12px;
@@ -78,11 +101,11 @@ function resetToDefault() {
   border: none;
   padding: 0;
   cursor: pointer;
-  color: #a7a5a5; // исходный цвет крестика
+  color: #a7a5a5;
   transition: color 0.2s ease;
 
   &:hover {
-    color: #333; // крестик темнеет при наведении
+    color: #333;
   }
 
   svg {
@@ -104,5 +127,20 @@ function resetToDefault() {
 :focus-visible {
   outline: 1px solid #434242;
   outline-offset: 0;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Для Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
 }
 </style>

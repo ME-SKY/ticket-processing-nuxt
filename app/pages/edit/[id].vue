@@ -8,7 +8,7 @@
     </div>
     <!-- <div v-if="loading" class="loading">Загрузка...</div> -->
     
-      <ProductsTable :products="products" @save="handleSave" />
+      <ProductsTableForm :products="products" @save="handleSave" />
 
   </div>
 </template>
@@ -69,13 +69,6 @@ function handleSave(updated: Product[]) {
     font-size: 24px;
     line-height: 130%;
   }
-
-  /* ::after {
-    content: '';
-    width: 100%;
-    height: 1px;
-    background: #5a6374;
-  } */
 }
 
 .back {
@@ -84,8 +77,13 @@ function handleSave(updated: Product[]) {
   justify-content: center;
   width: 30px;
   height: 30px;
-  background: none;
+  background: transparent;
   border: none;
   cursor: pointer;
+  border-radius: 50%;
+  
+  &:hover {
+    background: #f8f8f8;
+  }
 }
 </style>

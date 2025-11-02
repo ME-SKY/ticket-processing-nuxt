@@ -1,7 +1,7 @@
 <template>
   <div class="select-wrapper" ref="wrapper" @click="toggle">
-    <div class="selected" :class="{ open, invalid: !modelValue, changed }">
-      {{ modelValue || 'Выберите' }}
+    <div class="selected" :class="{ open, invalid: error, changed }" @blur="handleBlur">
+      {{ displayValue }}
       <span class="arrow">
         <IconsChevronDown />
       </span>
@@ -22,14 +22,24 @@
 
 <script setup lang="ts">
 const props = defineProps<{
-  modelValue: string
+  modelValue: string | null
   options: string[]
   changed?: boolean
+  error?: boolean
 }>()
 
-const emit = defineEmits(['update:modelValue'])
+const emit = defineEmits(['update:modelValue', 'blur'])
+
 const open = ref(false)
 const wrapper = ref<HTMLElement | null>(null)
+
+const displayValue = computed(() => {
+  return props.modelValue || 'Выберите'
+})
+
+const changed = computed(() => {
+  return props.changed || false
+})
 
 function toggle() {
   open.value = !open.value
@@ -38,12 +48,17 @@ function toggle() {
 function select(opt: string) {
   emit('update:modelValue', opt)
   open.value = false
+  emit('blur')
 }
 
-// 👇 Аналог onClickOutside
+function handleBlur() {
+  emit('blur')
+}
+
 function handleClickOutside(e: MouseEvent) {
   if (wrapper.value && !wrapper.value.contains(e.target as Node)) {
     open.value = false
+    emit('blur')
   }
 }
 
@@ -149,4 +164,3 @@ onBeforeUnmount(() => {
   opacity: 0;
 }
 </style>
-

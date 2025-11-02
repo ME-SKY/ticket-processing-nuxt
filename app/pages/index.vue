@@ -14,7 +14,6 @@ const data = await api.getTableData();
 const { getChangedTicketIds, load, clearAllMatchingPrefix } = useLocalTickets();
 
 onMounted(() => {
-  console.log('onMounted');
   changedTickets.value = getChangedTicketIds()
 })
 
@@ -22,7 +21,7 @@ function onEdit(id: number) {
   router.push(`/edit/${id}`);
 }
 
-async function onSave(id: number) {
+function onSave(id: number) {
   const ticketToSave = load(id);
   api.sendRequest({id: id, products: ticketToSave}).then((resData) => {
     console.log(resData);

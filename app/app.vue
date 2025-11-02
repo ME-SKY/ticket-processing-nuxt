@@ -21,11 +21,8 @@ body {
 }
 
 .app {
-  // padding: 24px 20px;
   min-width: 100%;
   min-height: 100vh;
-  // display: flex;
-  // flex-flow: row nowrap;
   gap: 12px;
 }
 

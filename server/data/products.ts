@@ -2,9 +2,9 @@ export const products: Product[] = [
   {
     id: 1,
     name: 'iPhone 16 Pro Max 256',
-    quantity: 400,
-    price: 180.56,
-    color: 'Чёрный',
+    quantity: 0,
+    price: 0,
+    color: null,
   },
   {
     id: 2,
@@ -16,9 +16,9 @@ export const products: Product[] = [
   {
     id: 3,
     name: 'Apple MacBook Air 13',
-    quantity: 150,
-    price: 999.99,
-    color: 'Серебристый',
+    quantity: 0,
+    price: 0,
+    color: null,
   },
   {
     id: 4,

@@ -25,8 +25,6 @@ defineProps<{
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  // min-height: 36px;
-  // min-width: 114px;
   padding: 8px 12px;
   border-radius: 8px;
   font-size: 14px;

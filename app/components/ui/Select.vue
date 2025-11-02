@@ -1,33 +1,152 @@
 <template>
-  <select
-    :value="modelValue"
-    @change="emit('update:modelValue', $event.target.value)"
-    :class="{ invalid: !modelValue }"
-    class="select"
-  >
-    <option value="" disabled>Select</option>
-    <option v-for="opt in options" :key="opt" :value="opt">{{ opt }}</option>
-  </select>
+  <div class="select-wrapper" ref="wrapper" @click="toggle">
+    <div class="selected" :class="{ open, invalid: !modelValue, changed }">
+      {{ modelValue || 'Выберите' }}
+      <span class="arrow">
+        <IconsChevronDown />
+      </span>
+    </div>
+
+    <transition name="fade">
+      <ul v-if="open" class="dropdown">
+        <li v-for="opt in options" :key="opt" @click.stop="select(opt)" :class="{ active: opt === modelValue }">
+          {{ opt }}
+          <span v-if="opt === modelValue" class="checkmark">
+            <IconsCheck />
+          </span>
+        </li>
+      </ul>
+    </transition>
+  </div>
 </template>
 
 <script setup lang="ts">
 const props = defineProps<{
   modelValue: string
   options: string[]
+  changed?: boolean
 }>()
 
 const emit = defineEmits(['update:modelValue'])
+const open = ref(false)
+const wrapper = ref<HTMLElement | null>(null)
+
+function toggle() {
+  open.value = !open.value
+}
+
+function select(opt: string) {
+  emit('update:modelValue', opt)
+  open.value = false
+}
+
+// 👇 Аналог onClickOutside
+function handleClickOutside(e: MouseEvent) {
+  if (wrapper.value && !wrapper.value.contains(e.target as Node)) {
+    open.value = false
+  }
+}
+
+onMounted(() => {
+  document.addEventListener('click', handleClickOutside)
+})
+
+onBeforeUnmount(() => {
+  document.removeEventListener('click', handleClickOutside)
+})
 </script>
 
 <style scoped lang="scss">
-.select {
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 8px;
+.select-wrapper {
+  position: relative;
   width: 100%;
+  cursor: pointer;
 }
 
-.invalid {
-  border-color: #e74c3c;
+.selected {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 8px 8px 8px 12px;
+  color: #4e4e4e;
+  transition: color 0.2s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 36px;
+
+  &.changed {
+    color: #333;
+  }
+
+  &.invalid {
+    border-color: #e74c3c;
+  }
+
+  &.open {
+    border-color: #434242;
+  }
+
+  .arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    transition: transform 0.2s ease;
+  }
+
+  &.open .arrow {
+    transform: rotate(-180deg);
+  }
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  list-style: none;
+  padding: 8px;
+  z-index: 10;
+
+  li {
+    border-radius: 6px;
+    height: 40px;
+    padding: 8px 8px 8px 12px;
+    font-size: 14px;
+    color: #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    &:hover {
+      background: #f7f7f7;
+    }
+
+    &.active {
+      color: #f97316;
+      font-weight: 500;
+    }
+
+    .checkmark {
+      width: 20px;
+      height: 20px;
+      color: #f97316;
+    }
+  }
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.25s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
 }
 </style>
+

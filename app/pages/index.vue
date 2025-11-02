@@ -1,7 +1,7 @@
 <template>
   <div class="tickets">
     <h2>Заявки</h2>
-    <TicketsTable :tickets="data" :changedTickets="changedTickets" @edit="onEdit" />
+    <TicketsTable :tickets="data" :changedTickets="changedTickets" @edit="onEdit" @save="onSave" />
   </div>
 </template>
 
@@ -9,10 +9,12 @@
 const router = useRouter();
 
 const changedTickets = ref<number[]>([]);
-const data = await useApi().getTableData();
+const api = useApi();
+const data = await api.getTableData();
+const { getChangedTicketIds, load, clearAllMatchingPrefix } = useLocalTickets();
 
 onMounted(() => {
-  const { getChangedTicketIds } = useLocalTickets()
+  console.log('onMounted');
   changedTickets.value = getChangedTicketIds()
 })
 
@@ -20,7 +22,16 @@ function onEdit(id: number) {
   router.push(`/edit/${id}`);
 }
 
-console.log('data', data);
+async function onSave(id: number) {
+  const ticketToSave = load(id);
+  api.sendRequest({id: id, products: ticketToSave}).then((resData) => {
+    console.log(resData);
+    clearAllMatchingPrefix();
+    changedTickets.value = getChangedTicketIds()
+    // OR window.location.reload();
+  });
+}
+
 </script>
 
 <style scoped lang="scss">

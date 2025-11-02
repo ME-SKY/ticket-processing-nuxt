@@ -18,6 +18,11 @@ declare global {
     price: number
     color: ColorOption
   }
+
+  interface TicketProducts {
+    id: number
+    products: Product[]
+  }
 }
 
 export {}

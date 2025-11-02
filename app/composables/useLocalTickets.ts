@@ -46,7 +46,6 @@ export function useLocalTickets() {
     Object.keys(localStorage).forEach(k => {
       if (k.startsWith('nuxt4_tickets_')) localStorage.removeItem(k)
     })
-    clearChangedTickets();
   }
 
   function getChangedTicketIds() {

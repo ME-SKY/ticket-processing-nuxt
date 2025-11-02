@@ -7,7 +7,6 @@
       className
     ]"
     :disabled="disabled"
-    @click="$emit('click')"
   >
     <slot />
   </button>

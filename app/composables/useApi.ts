@@ -40,9 +40,11 @@ export function useApi() {
     } finally { loading.value = false }
   }
 
-  async function sendRequest(payload: any) {
+  async function sendRequest(payload: TicketProducts) {
     loading.value = true
     error.value = null
+
+    console.log('new ticket products data: ', payload);
     
     try {
       const resp = await $fetch('/api/send', { method: 'POST', body: payload })

@@ -27,7 +27,7 @@
           <td>{{ ticket.result }}</td>
           <td>{{ formatDate(ticket.date) }}</td>
           <td>
-            <UiButton @click="$emit('edit', ticket.id)"
+            <UiButton @click="onClick(ticket.id)"
               :color="changedTickets.includes(ticket.id) ? 'primary' : 'secondary'">
               {{ changedTickets.includes(ticket.id) ? 'Отправить' : 'Редактировать' }}
             </UiButton>
@@ -46,24 +46,18 @@ interface Ticket {
   date: string
 }
 
-defineProps<{
+const props = defineProps<{
   tickets: Ticket[],
   changedTickets: Number[]
 }>()
 
-defineEmits(['edit']);
+const emit = defineEmits(['edit', 'save']);
 
-/**
- * Формирует номер тикета: две последние цифры года + дефис + id
- */
 function formatTicketNumber(ticket: Ticket): string {
   const year = new Date(ticket.date).getFullYear().toString().slice(-2)
   return `${year}-${ticket.id}`
 }
 
-/**
- * Форматирует дату как "Aug 16, 2025"
- */
 function formatDate(dateString: string): string {
   const date = new Date(dateString)
   return date.toLocaleDateString('en-US', {
@@ -71,6 +65,14 @@ function formatDate(dateString: string): string {
     day: 'numeric',
     year: 'numeric'
   })
+}
+
+function onClick(id: number) {
+  if (props.changedTickets.includes(id)) {
+    emit('save', id)
+  } else {
+    emit('edit', id)
+  }
 }
 </script>
 

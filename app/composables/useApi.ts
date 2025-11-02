@@ -44,7 +44,7 @@ export function useApi() {
     loading.value = true
     error.value = null
 
-    console.log('new ticket products data: ', payload);
+    console.log('new ticket products data: ', payload);//лог по заданию
     
     try {
       const resp = await $fetch('/api/send', { method: 'POST', body: payload })

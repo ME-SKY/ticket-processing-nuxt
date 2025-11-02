@@ -5,20 +5,44 @@
     </button>
 
     <nav class="menu">
-      <button class="item active">
-        <IconsTickets />
-        <span v-if="isOpen">Заявки</span>
+      <button
+        v-for="(item, index) in items"
+        :key="index"
+        :class="['item', { active: item.active }]"
+        @click="selectItem(index)"
+      >
+        <component :is="item.icon" />
+        <span v-if="isOpen">{{ item.text }}</span>
       </button>
     </nav>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import type { Component } from 'vue'
+
+interface SidebarItem {
+  text: string
+  icon: Component
+  active?: boolean
+}
+
+const props = defineProps<{
+  items: SidebarItem[]
+}>()
+
+const emit = defineEmits<{
+  itemSelected: [index: number]
+}>()
 
 const isOpen = ref(false)
+
 const toggleMenu = () => {
   isOpen.value = !isOpen.value
+}
+
+const selectItem = (index: number) => {
+  emit('itemSelected', index)
 }
 </script>
 
@@ -122,7 +146,7 @@ const toggleMenu = () => {
     gap: 12px;
     padding: 8px; 
     margin: 3px 15px; 
-    background: #fffcda; 
+    background: #fff; 
     border: 1px solid transparent; 
     cursor: pointer;
     color: #888;
@@ -142,14 +166,13 @@ const toggleMenu = () => {
 
     &:hover {
       border: 1px solid #fc8507;
-      background: #fcf9d7;
       color: #333;
     }
 
     &.active {
+      background: #fffcda; 
       color: #f97316;
       font-weight: 500;
-
 
       &::after {
         content: '';

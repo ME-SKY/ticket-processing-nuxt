@@ -6,10 +6,8 @@
       </button>
       <h2>Товары</h2>
     </div>
-    <!-- <div v-if="loading" class="loading">Загрузка...</div> -->
     
-      <ProductsTableForm :products="products" @save="handleSave" />
-
+    <ProductsTableForm :products="products" @save="handleSave" />
   </div>
 </template>
 

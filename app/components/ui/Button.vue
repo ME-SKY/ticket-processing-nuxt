@@ -35,7 +35,7 @@ defineProps<{
   border: 1px solid transparent;
 
   &--primary {
-    background-color: #FF7D00; // оранжевый как в макете
+    background-color: #FF7D00;
     color: #fff;
     font-weight: 600;
     border-color: transparent;
@@ -67,11 +67,7 @@ defineProps<{
     background: #f2f2f2;
     color: #afafaf;
     cursor: not-allowed;
-
-    &:hover {
-      background: #f2f2f2;
-      color: #afafaf;
-    }
+    pointer-events: none;
   }
 }
 </style>

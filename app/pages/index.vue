@@ -26,8 +26,7 @@ function onSave(id: number) {
   api.sendRequest({id: id, products: ticketToSave}).then((resData) => {
     console.log(resData);
     clearAllMatchingPrefix();
-    changedTickets.value = getChangedTicketIds()
-    // OR window.location.reload();
+    changedTickets.value = getChangedTicketIds();
   });
 }
 

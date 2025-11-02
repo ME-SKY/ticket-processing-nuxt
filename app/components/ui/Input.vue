@@ -84,7 +84,6 @@ function resetToDefault() {
   &.changed {
     color: #333;
   }
-
 }
 
 .reset-btn {

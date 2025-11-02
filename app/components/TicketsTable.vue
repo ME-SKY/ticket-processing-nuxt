@@ -1,13 +1,6 @@
 <template>
   <div class="tickets-table">
     <table>
-      <!-- <colgroup>
-        <col style="width: 20%;">
-        <col style="width: 20%;">
-        <col style="width: 20%;">
-        <col style="width: 20%;">
-        <col style="width: auto; white-space: nowrap;">
-      </colgroup> -->
       <thead>
         <tr>
           <th>Номер</th>
